@@ -11,6 +11,8 @@ Antonio Ramirez.
 ## rgglez/yii-booster fork (unreleased)
 - **(enh)** upgrade jQuery UI in `jquery-ui-no-conflict.min.js` from 1.9.2 to 1.13.3 (fixes CVE-2021-41182, CVE-2021-41183, CVE-2021-41184 and CVE-2022-31160)
 - **(fix)** the no-conflict bridge no longer throws "bootstrapButton is not defined" when `bootstrap-noconflict.js` was not loaded; it saves Bootstrap's `$.fn.button` and `$.fn.tooltip` itself
+- **(fix)** `$.fn.button` sends Bootstrap's string commands to Bootstrap and every other call to jQuery UI, so jQuery UI dialogs, spinners and controlgroups get their buttons back (jQuery UI 1.10+ builds them with `.button()`)
+- **(fix)** `jquery-ui-bootstrap.css` hides the label of icon-only buttons as jQuery UI 1.12+ renders them (dialog close button)
 - **(chg)** remove the unused `fileupload/vendor/jquery-ui-1.9.1.custom.min.js`
 - **(chg)** remove the CKEditor sample `posteddata.php`, which echoes posted data back
 - **(chg)** remove the `.gitignore` files of the bundled bootstrap-switch and typeahead sources
