@@ -2,6 +2,7 @@
  * Bootstrap v3.4.1 (https://getbootstrap.com/)
  * Copyright 2011-2019 Twitter, Inc.
  * Licensed under the MIT license
+ * Patched in rgglez/yii-booster: CVE-2024-6485 (button state texts are set as text)
  */
 
 if (typeof jQuery === 'undefined') {
@@ -207,11 +208,15 @@ if (typeof jQuery === 'undefined') {
 
     state += 'Text'
 
-    if (data.resetText == null) $el.data('resetText', $el[val]())
+    if (data.resetText == null) $el.data('resetText', this.originalContent = $el[val]())
 
     // push to event loop to allow forms to submit
     setTimeout($.proxy(function () {
-      $el[val](data[state] == null ? this.options[state] : data[state])
+      // CVE-2024-6485: state texts come from data-*-text attributes or options, so they are set
+      // as text; only the content this plugin copied from the button itself goes back as HTML
+      var text = data[state] == null ? this.options[state] : data[state]
+      var trusted = state == 'resetText' && text === this.originalContent
+      $el[trusted || val == 'val' ? val : 'text'](text)
 
       if (state == 'loadingText') {
         this.isLoading = true
