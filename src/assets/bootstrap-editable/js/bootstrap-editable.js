@@ -4749,7 +4749,9 @@ Editableform based on Twitter Bootstrap 3
         
         /* destroy */
         innerDestroy: function() {
-            this.call('destroy');
+            // Bootstrap 4 renamed popover('destroy') to popover('dispose')
+            var container = this.container();
+            this.call(container && container.dispose ? 'dispose' : 'destroy');
         },                               
         
         setContainerOption: function(key, value) {
