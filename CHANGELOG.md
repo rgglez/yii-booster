@@ -13,6 +13,7 @@ Antonio Ramirez.
 - **(fix)** the no-conflict bridge no longer throws "bootstrapButton is not defined" when `bootstrap-noconflict.js` was not loaded; it saves Bootstrap's `$.fn.button` and `$.fn.tooltip` itself
 - **(fix)** `$.fn.button` sends Bootstrap's string commands to Bootstrap and every other call to jQuery UI, so jQuery UI dialogs, spinners and controlgroups get their buttons back (jQuery UI 1.10+ builds them with `.button()`)
 - **(fix)** `jquery-ui-bootstrap.css` hides the label of icon-only buttons as jQuery UI 1.12+ renders them (dialog close button)
+- **(fix)** `bootstrap-editable.js` works with Bootstrap 4 popovers (`getTipElement()`, `.popover-body`, `Constructor.Default`, `config`, positioning left to Popper.js)
 - **(chg)** remove the unused `fileupload/vendor/jquery-ui-1.9.1.custom.min.js`
 - **(chg)** remove the CKEditor sample `posteddata.php`, which echoes posted data back
 - **(chg)** remove the `.gitignore` files of the bundled bootstrap-switch and typeahead sources

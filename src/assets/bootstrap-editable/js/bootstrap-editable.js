@@ -1008,7 +1008,15 @@ Applied as jQuery method.
         @method tip()
         */         
         tip: function() {
-            return this.container() ? this.container().$tip : null;
+            var container = this.container();
+            if (!container) {
+                return null;
+            }
+            // Bootstrap 4 keeps the tip as a DOM element behind getTipElement()
+            if (!container.$tip && container.getTipElement) {
+                return $(container.getTipElement());
+            }
+            return container.$tip;
         },
 
         /* returns container object */
@@ -4703,8 +4711,8 @@ Editableform based on Twitter Bootstrap 3
     $.extend($.fn.editableContainer.Popup.prototype, {
         containerName: 'popover',
         containerDataName: 'bs.popover',
-        innerCss: '.popover-content',
-        defaults: $.fn.popover.Constructor.DEFAULTS,
+        innerCss: '.popover-content, .popover-body', // Bootstrap 3, Bootstrap 4
+        defaults: $.fn.popover.Constructor.DEFAULTS || $.fn.popover.Constructor.Default,
 
         initContainer: function(){
             $.extend(this.containerOptions, {
@@ -4745,7 +4753,8 @@ Editableform based on Twitter Bootstrap 3
         },                               
         
         setContainerOption: function(key, value) {
-            this.container().options[key] = value; 
+            var container = this.container();
+            (container.options || container.config)[key] = value; // Bootstrap 3, Bootstrap 4
         },               
 
         /**
@@ -4753,6 +4762,14 @@ Editableform based on Twitter Bootstrap 3
         */
         /*jshint laxcomma: true, eqeqeq: false*/
         setPosition: function () { 
+            // Bootstrap 4 positions the popover with Popper.js
+            var container = this.container();
+            if (container && !container.applyPlacement) {
+                if (container._popper) {
+                    container._popper.scheduleUpdate();
+                }
+                return;
+            }
 
             (function() {
             /*    
