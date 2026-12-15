@@ -340,9 +340,10 @@ class Booster extends CApplicationComponent {
 	/**
 	 * Register the compatibility layer for jQuery UI + Twitter Bootstrap 2.3 combo
 	 */
-	public function registerJQueryCss() {
-		
-		$this->registerPackage('jquery-css')->scriptMap['jquery-ui.css'] = $this->getAssetsUrl(
+	public function registerJQueryCss() 
+   {
+		$jcss = $this->registerPackage('jquery-css');
+		$jcss->scriptMap['jquery-ui.css'] = $this->getAssetsUrl(
 		) . '/css/jquery-ui-bootstrap.css';
 	}
 
@@ -392,9 +393,10 @@ class Booster extends CApplicationComponent {
 	 * @see CClientScript::registerPackage
 	 * @since 1.0.7
 	 */
-	public function registerPackage($name) {
-		
-		return $this->cs->registerPackage($name);
+	public function registerPackage($name) 
+   {
+      $cs = $this->cs->registerPackage($name);
+		return $cs;
 	}
 
 	/**

@@ -8,6 +8,13 @@ Thank you all
 
 Antonio Ramirez.
 
+## rgglez/yii-booster fork (unreleased)
+- **(enh)** upgrade jQuery UI in `jquery-ui-no-conflict.min.js` from 1.9.2 to 1.13.3 (fixes CVE-2021-41182, CVE-2021-41183, CVE-2021-41184 and CVE-2022-31160)
+- **(fix)** the no-conflict bridge no longer throws "bootstrapButton is not defined" when `bootstrap-noconflict.js` was not loaded; it saves Bootstrap's `$.fn.button` and `$.fn.tooltip` itself
+- **(chg)** remove the unused `fileupload/vendor/jquery-ui-1.9.1.custom.min.js`
+- **(chg)** remove the CKEditor sample `posteddata.php`, which echoes posted data back
+- **(chg)** remove the `.gitignore` files of the bundled bootstrap-switch and typeahead sources
+
 ## YiiBooster latest development alpha
 - **(fix)** fix TbEditableField params prop check is an array and js callback implementation #1016 (Oxyaction)
 - **(enh)** upgrade to select2 3.5.1 and select2-bootstrap-css 1.4.1
